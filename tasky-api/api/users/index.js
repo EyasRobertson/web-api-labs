@@ -31,6 +31,11 @@ router.post('/', asyncHandler(async (req, res) => {
 
 async function registerUser(req, res) {
     // Add input validation logic here
+	let regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+	let passw = req.body.password;
+	if (!regex.test(passw)){
+		return res.status(400).json({ success: false, msg: 'Password does not pass validation.' });
+	}
     await User.create(req.body);
     res.status(201).json({ success: true, msg: 'User successfully created.' });
 }
