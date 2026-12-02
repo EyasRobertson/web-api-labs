@@ -57,17 +57,17 @@ const Task = (props) => {
 						{props.description}
 					    </Typography>
 						
-						<Typography className={props.level}
+						<Typography className={props.priority}
 						sx={{
-						  backgroundColor: props.level=='Low' ? 'darkgreen' : props.level=='Medium' ? 'yellow' : 'darkred' ,
-						  color: props.level=='Medium' ? 'blck' : 'white',
+						  backgroundColor: props.priority=='Low' ? 'darkgreen' : props.priority=='Medium' ? 'yellow' : 'darkred' ,
+						  color: props.priority=='Medium' ? 'black' : 'white',
 						  justifyContent: 'center',
 						  alignItems: 'baseline',
 						  mb: 2,
 						  padding: '20px'
 						}}
 						>
-						{props.level}
+						{props.priority}
 						</Typography>
 				</CardContent>
 				<CardActions
