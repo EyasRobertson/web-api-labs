@@ -1,2 +1,6 @@
-# web-api-labs
-API Labs for Web App Development
+# \# Web App Dev 2: Web API Labs
+
+
+
+Practical labs for WAD2 module
+
