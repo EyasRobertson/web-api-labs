@@ -9,15 +9,22 @@ const SignUpPage = () => {
   const [password, setPassword] = useState("");
   const [passwordAgain, setPasswordAgain] = useState("");
   const [registered, setRegistered] = useState(false);
+  const [errorMessage,setErrMsg] = useState("");
 
   const register = async () => {
+	setErrMsg("");
     let passwordRegEx = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
     const validPassword = passwordRegEx.test(password);
-
+	let result = await context.register(userName, password);
     if (validPassword && password === passwordAgain) {
-      let result = await context.register(userName, password);
-      setRegistered(result);
+	  if(result.success){
+		setRegistered(result.success);
+	  }
     }
+	else{
+		setErrMsg(result.msg);
+	}
+	
   };
 
   if (registered === true) {
@@ -67,6 +74,14 @@ const SignUpPage = () => {
         <Button variant="contained" onClick={register}>
           Register
         </Button>
+		
+		{
+			errorMessage && (
+			<Typography sx={{color:"darkred"}}>
+			{errorMessage}
+			</Typography>)
+		}
+				
       </Stack>
     </Container>
   );

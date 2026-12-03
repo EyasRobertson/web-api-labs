@@ -9,10 +9,15 @@ const LoginPage = () => {
 
     const [userName, setUserName] = useState("");
     const [password, setPassword] = useState("");
+	const [errorMessage,setErrMsg] = useState("");
 
-    const login = () => {
-        context.authenticate(userName, password);
-    };
+    const login = async() => {
+		setErrMsg("");
+		const result = await context.authenticate(userName, password);
+		if(!result.token) {
+			setErrMsg(result.msg);
+		}
+	};
 
     let location = useLocation();
 
@@ -54,6 +59,13 @@ const LoginPage = () => {
                 <Button variant="contained" onClick={login}>
                     Log in
                 </Button>
+				
+				{
+					errorMessage && (
+					<Typography sx={{color:"darkred"}}>
+					{errorMessage}
+					</Typography>)
+				}
 
                 <Typography>
                     Not Registered? {" "}
